@@ -12,17 +12,21 @@ import GalleryTriangleLg from "../assets/gallery-triangle-lg.png";
 import GalleryTriangleMd from "../assets/gallery-triangle-md.png";
 import GalleryTriangleSm from "../assets/gallery-triangle-sm.png";
 import Floater from "../assets/slide3/floater.png";
+import FloaterText from "../assets/slide3/floater-text.png";
+import FloaterDivider from "../assets/slide3/floater-divider.png";
+import FloaterDeny from "../assets/slide3/floater-deny.png";
+import FloaterAllow from "../assets/slide3/floater-allow.png";
 
 export default function Slide3() {
-  // Back button animation
+  const [showFloater, setShowFloater] = useState(false);
+  const [cameraStream, setCameraStream] = useState(null);
+
   const [hoverBack, setHoverBack] = useState(false);
   const [enterBackBtn, setEnterBackBtn] = useState(false);
 
-  // Proceed button animation (appears after success)
   const [hoverProceed, setHoverProceed] = useState(false);
   const [enterProceedBtn, setEnterProceedBtn] = useState(false);
 
-  // Camera
   const [hoverCamera, setHoverCamera] = useState(false);
   const [enterCamera, setEnterCamera] = useState(false);
 
@@ -30,19 +34,15 @@ export default function Slide3() {
     requestAnimationFrame(() => setEnterBackBtn(true));
   }, []);
 
-  // Gallery
   const [hoverGallery, setHoverGallery] = useState(false);
   const [enterGallery, setEnterGallery] = useState(false);
 
-  // Trigger fade-up when mounted
   useEffect(() => {
     requestAnimationFrame(() => {
       setEnterCamera(true);
       setEnterGallery(true);
     });
   }, []);
-
-  const [showFloater, setShowFloater] = useState(false);
 
   return (
     <div
@@ -65,7 +65,6 @@ export default function Slide3() {
   }
 `}</style>
 
-      {/* Always-visible heading */}
       <p
         style={{
           position: "absolute",
@@ -75,7 +74,7 @@ export default function Slide3() {
           height: 24,
           margin: 0,
           fontFamily: "Roobert TRIAL, Arial, sans-serif",
-          fontWeight: 600, // SemiBold
+          fontWeight: 600,
           fontSize: 16,
           lineHeight: "24px",
           letterSpacing: "-0.02em",
@@ -90,7 +89,6 @@ export default function Slide3() {
         To start analysis
       </p>
 
-      {/* Camera triangle large */}
       <img
         src={CameraTriangleLg}
         alt="Camera Triangle Large"
@@ -102,14 +100,13 @@ export default function Slide3() {
           height: 482,
           opacity: 1,
           objectFit: "contain",
-          zIndex: 0, // keep behind other UI
+          zIndex: 0,
           pointerEvents: "none",
           animation: "spinClockwise 100s linear infinite",
           transformOrigin: "center center",
         }}
       />
 
-      {/* CameraTriangleMd */}
       <img
         src={CameraTriangleMd}
         alt="Camera Triangle Medium"
@@ -121,14 +118,13 @@ export default function Slide3() {
           height: 444.34,
           opacity: 0.8,
           pointerEvents: "none",
-          zIndex: 0, // keep it behind camera and ellipse
+          zIndex: 0,
           objectFit: "contain",
           animation: "spinClockwise 90s linear infinite",
           transformOrigin: "center center",
         }}
       />
 
-      {/* CameraTriangleSm */}
       <img
         src={CameraTriangleSm}
         alt="Camera Triangle Small"
@@ -140,7 +136,7 @@ export default function Slide3() {
           height: 405.18,
           opacity: 1,
           pointerEvents: "none",
-          zIndex: 0, // keep it behind ellipse & camera
+          zIndex: 0,
           objectFit: "contain",
           animation: "spinClockwise 80s linear infinite",
           transformOrigin: "center center",
@@ -155,13 +151,12 @@ export default function Slide3() {
           width: 481,
           height: 481,
           backgroundColor: "#D9D9D9",
-          opacity: 0, // completely transparent
-          pointerEvents: "none", // won't block clicks
-          zIndex: 0, // stays behind everything
+          opacity: 0,
+          pointerEvents: "none",
+          zIndex: 0,
         }}
       />
 
-      {/* Camera title image */}
       <img
         src={CameraTitle}
         alt="Camera title"
@@ -173,13 +168,12 @@ export default function Slide3() {
           height: 76,
           opacity: 1,
           objectFit: "contain",
-          zIndex: 3, // above ellipse + camera
+          zIndex: 3,
           pointerEvents: "none",
-          border: "1px solid transparent", // preserves your "border-width: 1px" spec
+          border: "1px solid transparent",
         }}
       />
 
-      {/* Camera image */}
       <img
         src={CameraImage}
         alt="Camera"
@@ -206,24 +200,112 @@ export default function Slide3() {
       />
 
       {showFloater && (
-        <img
-          src={Floater}
-          alt="Camera floater"
+        <>
+          <img
+            src={Floater}
+            alt="Camera floater"
+            style={{
+              position: "absolute",
+              top: 442,
+              left: 592,
+              width: 352,
+              height: 136,
+              opacity: 1,
+              objectFit: "contain",
+              zIndex: 6,
+            }}
+          />
+
+          <img
+            src={FloaterText}
+            alt="Floater text"
+            style={{
+              position: "absolute",
+              top: 456,
+              left: 607,
+              width: 321,
+              height: 24,
+              opacity: 1,
+              objectFit: "contain",
+              zIndex: 7,
+            }}
+          />
+
+          <img
+            src={FloaterDivider}
+            alt="Floater divider"
+            style={{
+              position: "absolute",
+              top: 542,
+              left: 592,
+              width: 352,
+              height: 1,
+              opacity: 1,
+              objectFit: "contain",
+              zIndex: 7,
+            }}
+          />
+
+          <img
+            src={FloaterDeny}
+            alt="Deny"
+            style={{
+              position: "absolute",
+              top: 543,
+              left: 783,
+              width: 68,
+              height: 35,
+              opacity: 0.7,
+              cursor: "pointer",
+              zIndex: 8,
+            }}
+            onClick={() => setShowFloater(false)}
+          />
+
+          <img
+            src={FloaterAllow}
+            alt="Allow"
+            style={{
+              position: "absolute",
+              top: 543,
+              left: 864,
+              width: 80,
+              height: 35,
+              opacity: 1,
+              cursor: "pointer",
+              zIndex: 8,
+            }}
+            onClick={() => {
+              setShowFloater(false);
+
+              window.location.assign("/slide4");
+            }}
+          />
+        </>
+      )}
+
+      {cameraStream && (
+        <video
+          autoPlay
+          playsInline
+          ref={(video) => {
+            if (video) {
+              video.srcObject = cameraStream;
+            }
+          }}
           style={{
             position: "absolute",
-            top: 442,
-            left: 592,
-            width: 352,
-            height: 136,
-            opacity: 1,
-            objectFit: "contain",
-            zIndex: 6, // above camera and titles; tweak if needed
-            pointerEvents: "none", // purely decorative; remove if it must be clickable
+            top: 240,
+            left: 240,
+            width: 481,
+            height: 481,
+            objectFit: "cover",
+            borderRadius: "8px",
+            zIndex: 5,
           }}
         />
       )}
 
-      {/* GalleryTriangleLg */}
       <img
         src={GalleryTriangleLg}
         alt="Gallery Triangle Large"
@@ -235,14 +317,13 @@ export default function Slide3() {
           height: 482,
           opacity: 1,
           pointerEvents: "none",
-          zIndex: 0, // keep it behind the gallery image & title
+          zIndex: 0,
           objectFit: "contain",
           animation: "spinClockwise 100s linear infinite",
           transformOrigin: "center center",
         }}
       />
 
-      {/* GalleryTriangleMd */}
       <img
         src={GalleryTriangleMd}
         alt="Gallery Triangle Medium"
@@ -254,14 +335,13 @@ export default function Slide3() {
           height: 444.34375,
           opacity: 0.8,
           pointerEvents: "none",
-          zIndex: 0, // stays behind GalleryImage and GalleryTitle
+          zIndex: 0,
           objectFit: "contain",
           animation: "spinClockwise 90s linear infinite",
           transformOrigin: "center center",
         }}
       />
 
-      {/* GalleryTriangleSm */}
       <img
         src={GalleryTriangleSm}
         alt="Gallery Triangle Small"
@@ -273,14 +353,13 @@ export default function Slide3() {
           height: 405.1812438964844,
           opacity: 1,
           pointerEvents: "none",
-          zIndex: 0, // behind GalleryImage and GalleryTitle
+          zIndex: 0,
           objectFit: "contain",
           animation: "spinClockwise 80s linear infinite",
           transformOrigin: "center center",
         }}
       />
 
-      {/* Gallery title */}
       <img
         src={GalleryTitle}
         alt="Gallery Title"
@@ -297,7 +376,6 @@ export default function Slide3() {
         }}
       />
 
-      {/* Gallery image */}
       <img
         src={GalleryImage}
         alt="Gallery"
@@ -322,13 +400,12 @@ export default function Slide3() {
         onBlur={() => setHoverGallery(false)}
       />
 
-      {/* Example back button (optional) */}
       <Link
         to="/slide2"
         state={{ triggerFade: true }}
         style={{
           position: "absolute",
-          top: 1080, // same Y position as Slide 2
+          top: 1080,
           left: 32,
           width: 120,
           height: 44,
@@ -337,7 +414,7 @@ export default function Slide3() {
           gap: 16,
           cursor: "pointer",
           textDecoration: "none",
-          zIndex: 20, // make sure it's above triangles/images
+          zIndex: 20,
         }}
         onMouseEnter={() => setHoverBack(true)}
         onMouseLeave={() => setHoverBack(false)}
@@ -345,7 +422,6 @@ export default function Slide3() {
         onBlur={() => setHoverBack(false)}
         aria-label="Back to Slide 2"
       >
-        {/* Animated ICON */}
         <div
           style={{
             width: 44,
@@ -374,7 +450,6 @@ export default function Slide3() {
           />
         </div>
 
-        {/* Static label */}
         <span
           style={{
             fontFamily: "Roobert TRIAL, Arial, sans-serif",

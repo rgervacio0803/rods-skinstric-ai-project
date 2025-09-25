@@ -1,14 +1,12 @@
-// src/slides/Slide2.jsx
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import axios from "axios";
 
-// adjust these import paths to your project structure
 import LeftButtonIcon from "../assets/left-button.png";
 import RightButtonIcon from "../assets/right-button.png";
 import SquareLarge from "../assets/Large-square.png";
-import SquareMedium from "../assets/Medium-square.png"
-import SquareSmall from "../assets/Small-square.png"
+import SquareMedium from "../assets/Medium-square.png";
+import SquareSmall from "../assets/Small-square.png";
 
 const API_URL =
   "https://us-central1-frontend-simplified.cloudfunctions.net/skinstricPhaseOne";
@@ -17,33 +15,23 @@ export default function Slide2() {
   const location = useLocation();
   const navigate = useNavigate();
 
-  // ---------- STATE ----------
-  // Steps: name -> city -> done
   const [step, setStep] = useState("name");
 
-  // Inputs
   const [name, setName] = useState("");
   const [city, setCity] = useState("");
 
-  // Status of submission
-  const [status, setStatus] = useState("idle"); // idle | processing | done | error
+  const [status, setStatus] = useState("idle");
   const [errorMsg, setErrorMsg] = useState("");
 
-  // Back button animation
   const [hoverBack, setHoverBack] = useState(false);
   const [enterBackBtn, setEnterBackBtn] = useState(false);
 
-  // Proceed button animation (appears after success)
   const [hoverProceed, setHoverProceed] = useState(false);
   const [enterProceedBtn, setEnterProceedBtn] = useState(false);
 
-  // Focus refs
   const nameRef = useRef(null);
   const cityRef = useRef(null);
 
-  // ---------- EFFECTS ----------
-
-  // If arriving with reset flag from Slide1, clear everything
   useEffect(() => {
     if (location.state?.reset) {
       setStep("name");
@@ -55,12 +43,10 @@ export default function Slide2() {
     }
   }, [location.state, navigate]);
 
-  // Back icon fade-up on mount
   useEffect(() => {
     requestAnimationFrame(() => setEnterBackBtn(true));
   }, []);
 
-  // Autofocus caret when step changes
   useEffect(() => {
     if (step === "name" && nameRef.current) {
       nameRef.current.focus();
@@ -73,7 +59,6 @@ export default function Slide2() {
     }
   }, [step]);
 
-  // When submission succeeds, fade-up the Proceed icon
   useEffect(() => {
     if (status === "done") {
       setEnterProceedBtn(false);
@@ -81,19 +66,16 @@ export default function Slide2() {
     }
   }, [status]);
 
-  // ---------- API SUBMIT ----------
   const submitAll = async (finalName, finalCity) => {
     const n = (finalName || "").trim();
     const loc = (finalCity || "").trim();
     if (!n || !loc) return;
 
-    // Store locally
     localStorage.setItem("userName", n);
     localStorage.setItem("userLocation", loc);
 
     setErrorMsg("");
 
-    // Attempt 1: POST x-www-form-urlencoded (simple CORS)
     try {
       const body = new URLSearchParams();
       body.set("name", n);
@@ -120,11 +102,8 @@ export default function Slide2() {
             : res.data?.message || JSON.stringify(res.data);
         throw new Error(msg);
       }
-    } catch {
-      // try GET as a fallback
-    }
+    } catch {}
 
-    // Attempt 2: GET fallback
     try {
       const res = await axios.get(API_URL, {
         params: { name: n, location: loc },
@@ -156,7 +135,6 @@ export default function Slide2() {
     }
   };
 
-  // ---------- HANDLERS ----------
   const handleKeyDown = async (e) => {
     if (e.key !== "Enter") return;
     e.preventDefault();
@@ -167,17 +145,15 @@ export default function Slide2() {
       }
     } else if (step === "city") {
       if (city.trim()) {
-        // Immediately show loader & hide inputs
         setStatus("processing");
-        // Send name + city
+
         await submitAll(name, city);
-        // Optional: keep "done" step for your post-submit UI
+
         setStep("done");
       }
     }
   };
 
-  // ---------- SHARED STYLES ----------
   const textareaStyle = {
     position: "absolute",
     top: 448,
@@ -221,7 +197,6 @@ export default function Slide2() {
     textOverflow: "ellipsis",
   };
 
-  // ---------- RENDER ----------
   return (
     <div
       style={{
@@ -243,7 +218,6 @@ export default function Slide2() {
   }
 `}</style>
 
-      {/* BACK (animated icon only) */}
       <Link
         to="/slide1"
         state={{ triggerFade: true }}
@@ -311,86 +285,84 @@ export default function Slide2() {
         </span>
       </Link>
 
-      {/* DECOR: Large square — visible across all states */}
       <img
-  src={SquareLarge}
-  alt=""
-  style={{
-    position: "absolute",
-    top: 122,
-    left: 890,
-    width: 762,
-    height: 762,
-    opacity: 1.8,          // bump for visibility while testing
-    pointerEvents: "none",
-    zIndex: 0,             // behind UI
-    objectFit: "contain",
-    animation: "spinClockwise 100s linear infinite",
-    transformOrigin: "center center", // rotate around center    
-  }}
-/>
+        src={SquareLarge}
+        alt=""
+        style={{
+          position: "absolute",
+          top: 122,
+          left: 890,
+          width: 762,
+          height: 762,
+          opacity: 1.8,
+          pointerEvents: "none",
+          zIndex: 0,
+          objectFit: "contain",
+          animation: "spinClockwise 100s linear infinite",
+          transformOrigin: "center center",
+        }}
+      />
 
-<img
-  src={SquareMedium}
-  alt="Medium Square"
-  style={{
-    position: "absolute",
-    top: 155,
-    left: 930,
-    width: 682,
-    height: 682,
-    opacity: 3.0,       // from your spec
-    pointerEvents: "none",
-    zIndex: 0,          // stays behind everything
-    objectFit: "contain",
-     animation: "spinClockwise 90s linear infinite",
-    transformOrigin: "center center",
-  }}
-/>
+      <img
+        src={SquareMedium}
+        alt="Medium Square"
+        style={{
+          position: "absolute",
+          top: 155,
+          left: 930,
+          width: 682,
+          height: 682,
+          opacity: 3.0,
+          pointerEvents: "none",
+          zIndex: 0,
+          objectFit: "contain",
+          animation: "spinClockwise 90s linear infinite",
+          transformOrigin: "center center",
+        }}
+      />
 
-<img
-  src={SquareSmall}   // make sure you imported it at the top
-  alt="Small square"
-  style={{
-    position: "absolute",
-    top: 195,
-    left: 970,
-    width: 602,
-    height: 602,
-    opacity: 1,          // matches your spec
-    pointerEvents: "none",
-    zIndex: 0,           // behind UI
-    objectFit: "contain",
-   animation: "spinClockwise 80s linear infinite",
-    transformOrigin: "center center",
-  }}
-/>
+      <img
+        src={SquareSmall}
+        alt="Small square"
+        style={{
+          position: "absolute",
+          top: 195,
+          left: 970,
+          width: 602,
+          height: 602,
+          opacity: 1,
+          pointerEvents: "none",
+          zIndex: 0,
+          objectFit: "contain",
+          animation: "spinClockwise 80s linear infinite",
+          transformOrigin: "center center",
+        }}
+      />
 
-<p
-  style={{
-    position: "absolute",
-    top: 86,
-    left: 32,
-    width: 227,
-    height: 24,
-    margin: 0,
-    fontFamily: "Roobert TRIAL, Arial, sans-serif",
-    fontWeight: 600,         // SemiBold
-    fontSize: 16,
-    lineHeight: "24px",
-    letterSpacing: "-0.02em", // -2%
-    textTransform: "uppercase",
-    color: "#1A1B1C",
-    opacity: 1,
-    whiteSpace: "nowrap",
-    zIndex: 1,                // above background squares
-    pointerEvents: "none",    // not interactive
-  }}
->
-  To start analysis
-</p>
+      <p
+        style={{
+          position: "absolute",
+          top: 86,
+          left: 32,
+          width: 227,
+          height: 24,
+          margin: 0,
+          fontFamily: "Roobert TRIAL, Arial, sans-serif",
+          fontWeight: 600,
+          fontSize: 16,
+          lineHeight: "24px",
+          letterSpacing: "-0.02em",
+          textTransform: "uppercase",
+          color: "#1A1B1C",
+          opacity: 1,
+          whiteSpace: "nowrap",
+          zIndex: 1,
+          pointerEvents: "none",
+        }}
+      >
+        To start analysis
+      </p>
 
-      {/* CLICK TO TYPE — hidden while processing */}
       {status === "idle" && (
         <p
           style={{
@@ -418,7 +390,6 @@ export default function Slide2() {
         </p>
       )}
 
-      {/* STEP 1: NAME (hidden while processing) */}
       {status === "idle" && step === "name" && (
         <textarea
           ref={nameRef}
@@ -430,7 +401,6 @@ export default function Slide2() {
         />
       )}
 
-      {/* STEP 2: CITY (hidden while processing) */}
       {status === "idle" && step === "city" && (
         <textarea
           ref={cityRef}
@@ -442,7 +412,6 @@ export default function Slide2() {
         />
       )}
 
-      {/* Underline — hidden while processing */}
       {status === "idle" && (
         <div
           style={{
@@ -457,7 +426,6 @@ export default function Slide2() {
         />
       )}
 
-      {/* PROCESSING: text + 3 bouncing dots */}
       {status === "processing" && (
         <>
           <p
@@ -520,7 +488,6 @@ export default function Slide2() {
         </>
       )}
 
-      {/* SUCCESS: Thanks + Proceed */}
       {status === "done" && (
         <>
           <p
@@ -570,7 +537,6 @@ export default function Slide2() {
             Proceed for the next step
           </p>
 
-          {/* Bottom-right PROCEED */}
           <div
             style={{
               position: "absolute",
@@ -601,7 +567,7 @@ export default function Slide2() {
             </span>
 
             <Link
-              to="/slide3" // change if needed
+              to="/slide3"
               style={{
                 width: 44,
                 height: 44,
@@ -639,7 +605,6 @@ export default function Slide2() {
         </>
       )}
 
-      {/* ERROR */}
       {status === "error" && (
         <p
           aria-live="polite"

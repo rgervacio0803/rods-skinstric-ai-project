@@ -198,7 +198,7 @@ export default function Slide2() {
   };
 
   return (
-    <div
+    <div className="slide-stage slide2 "
       style={{
         position: "relative",
         width: "100%",
@@ -285,7 +285,7 @@ export default function Slide2() {
         </span>
       </Link>
 
-      <img
+      <img className="tri square-lg"
         src={SquareLarge}
         alt=""
         style={{
@@ -294,16 +294,16 @@ export default function Slide2() {
           left: 890,
           width: 762,
           height: 762,
-          opacity: 1.8,
+          opacity: 1.8, 
           pointerEvents: "none",
-          zIndex: 0,
+          zIndex: 0, 
           objectFit: "contain",
           animation: "spinClockwise 100s linear infinite",
-          transformOrigin: "center center",
+          transformOrigin: "center center", 
         }}
       />
 
-      <img
+      <img className="tri square-md"
         src={SquareMedium}
         alt="Medium Square"
         style={{
@@ -321,7 +321,7 @@ export default function Slide2() {
         }}
       />
 
-      <img
+      <img className="tri square-sm"
         src={SquareSmall}
         alt="Small square"
         style={{
@@ -364,7 +364,7 @@ export default function Slide2() {
       </p>
 
       {status === "idle" && (
-        <p
+        <p className="click-hint"
           style={{
             position: "absolute",
             top: 422,
@@ -393,6 +393,7 @@ export default function Slide2() {
       {status === "idle" && step === "name" && (
         <textarea
           ref={nameRef}
+          className="name-input"
           value={name}
           onChange={(e) => setName(e.target.value)}
           onKeyDown={handleKeyDown}
@@ -404,6 +405,7 @@ export default function Slide2() {
       {status === "idle" && step === "city" && (
         <textarea
           ref={cityRef}
+          className="city-input"
           value={city}
           onChange={(e) => setCity(e.target.value)}
           onKeyDown={handleKeyDown}
@@ -413,7 +415,7 @@ export default function Slide2() {
       )}
 
       {status === "idle" && (
-        <div
+        <div className="display-line"
           style={{
             position: "absolute",
             top: 512,

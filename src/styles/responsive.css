@@ -1,0 +1,493 @@
+/* ---------- Slide 1 responsive ---------- */
+
+/* Tablet (≤768px) */
+@media (max-width: 768px) {
+  .slide1 h1.s1-heading {
+    font-size: 80px !important;
+    line-height: 90px !important;
+    width: 90% !important;
+  }
+
+  .slide1 .s1-description {
+    width: 80% !important;
+    font-size: 12px !important;
+    line-height: 20px !important;
+  }
+
+  .slide1 .tri {
+    width: 400px !important;
+    height: 400px !important;
+    top: 120px !important;
+  }
+}
+
+/* Phone (≤576px) */
+@media (max-width: 576px) {
+  .slide1 {
+    min-height: 800px !important;
+    padding-top: 32px !important;
+  }
+
+  .slide1 h1.s1-heading {
+    font-size: 52px !important;
+    line-height: 60px !important;
+    width: 95% !important;
+  }
+
+  .slide1 .s1-description {
+    position: static !important;
+    margin: 24px auto 0 auto !important;
+    width: 90% !important;
+    font-size: 12px !important;
+    text-align: center !important;
+  }
+
+  .slide1 .s1-left-btn,
+  .slide1 .s1-right-btn {
+    position: static !important;
+    justify-content: center !important;
+    margin-top: 24px !important;
+  }
+
+  .slide1 .tri {
+    display: none !important;
+  }
+
+  .icon-cta {
+  width: 44px !important;
+  height: 44px !important;
+  object-fit: contain;
+  flex: 0 0 44px;
+}
+
+}
+
+/* SLIDE 2 RESPONSIVE  */
+
+@media (min-width: 767px) {
+  
+  .slide2 .click-hint,
+  .slide2 .name-input,
+  .slide2 .city-input,
+  .slide2 .display-line {
+    transform: translateX(max(-1260px, calc(50vw - 1260px))) !important;
+  }
+  
+ 
+  .slide2 .square-lg,
+  .slide2 .square-md,
+  .slide2 .square-sm {
+    transform: translateX(max(-1260px, calc(50vw - 1260px))) rotate(var(--rotation, 0deg)) !important;
+  }
+  
+  
+  .slide2 .square-lg {
+    animation: spinLarge 100s linear infinite !important;
+  }
+  
+  .slide2 .square-md {
+    animation: spinMedium 90s linear infinite !important;
+  }
+  
+  .slide2 .square-sm {
+    animation: spinSmall 80s linear infinite !important;
+  }
+  
+  @keyframes spinLarge {
+    from { transform: translateX(max(-1260px, calc(50vw - 1260px))) rotate(0deg); }
+    to { transform: translateX(max(-1260px, calc(50vw - 1260px))) rotate(360deg); }
+  }
+  
+  @keyframes spinMedium {
+    from { transform: translateX(max(-1260px, calc(50vw - 1260px))) rotate(0deg); }
+    to { transform: translateX(max(-1260px, calc(50vw - 1260px))) rotate(360deg); }
+  }
+  
+  @keyframes spinSmall {
+    from { transform: translateX(max(-1260px, calc(50vw - 1260px))) rotate(0deg); }
+    to { transform: translateX(max(-1260px, calc(50vw - 1260px))) rotate(360deg); }
+  }
+  
+  
+}
+
+@media (max-width: 766px) {
+  .slide2 {
+    padding-top: 40px !important;
+    min-height: 100vh !important;
+  }
+  
+  
+  .slide2 > p[style*="top: 86"] {
+    top: 20px !important;
+    left: 20px !important;
+  }
+  
+  
+  .slide2 .click-hint {
+    top: 280px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    text-align: center !important;
+  }
+  
+  
+  .slide2 .name-input,
+  .slide2 .city-input {
+    top: 320px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    width: calc(100% - 80px) !important;
+    max-width: 400px !important;
+    font-size: 40px !important;
+    line-height: 50px !important;
+  }
+  
+  
+  .slide2 .display-line {
+    top: 380px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    width: calc(100% - 80px) !important;
+    max-width: 400px !important;
+  }
+  
+  
+  .slide2 .square-lg {
+    top: 200px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    width: 400px !important;
+    height: 400px !important;
+  }
+  
+  .slide2 .square-md {
+    top: 220px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    width: 360px !important;
+    height: 360px !important;
+  }
+  
+  .slide2 .square-sm {
+    top: 240px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    width: 320px !important;
+    height: 320px !important;
+  }
+  
+  
+  .slide2 > p[aria-live="polite"][style*="top: 470"] {
+    top: 350px !important;
+  }
+  
+  .slide2 > p[style*="top: 520"] {
+    top: 400px !important;
+  }
+  
+  .slide2 > div[style*="top: 520"] {
+    top: 400px !important;
+  }
+  
+  
+  .slide2 > p[style*="top: 532"] {
+    top: 420px !important;
+  }
+  
+ 
+  .slide2 > a[style*="top: 1080"][style*="left: 32"] {
+    top: auto !important;
+    bottom: 20px !important;
+    left: 20px !important;
+  }
+  
+  
+  .slide2 > div[style*="right: 32"][style*="top: 1080"] {
+    top: auto !important;
+    bottom: 20px !important;
+    right: 20px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .slide2 .name-input,
+  .slide2 .city-input {
+    width: calc(100% - 40px) !important;
+    font-size: 32px !important;
+    line-height: 40px !important;
+  }
+  
+  .slide2 .display-line {
+    width: calc(100% - 40px) !important;
+  }
+  
+  .slide2 .square-lg {
+    width: 300px !important;
+    height: 300px !important;
+  }
+  
+  .slide2 .square-md {
+    width: 270px !important;
+    height: 270px !important;
+  }
+  
+  .slide2 .square-sm {
+    width: 240px !important;
+    height: 240px !important;
+  }
+}
+
+/* --- Slide 3 layout helpers ------------------------------------------- */
+
+.slide3 .s3-center {
+  position: relative;
+  width: 100%;
+}
+
+
+.icon-cta { width: 136px; height: 136px; }
+@media (max-width: 768px) { .icon-cta { width: 98px !important; height: 98px !important; } }
+@media (max-width: 576px) { .icon-cta { width: 86px !important; height: 86px !important; } }
+
+
+@media (max-width: 1200px) and (min-width: 769px) {
+
+  
+  .slide3 .s3-cam-lg,
+  .slide3 .s3-cam-md,
+  .slide3 .s3-cam-sm {
+    left: calc(50% - 260px) !important;   
+    top: 360px !important;
+  }
+
+  .slide3 .s3-cam-title {                 
+    left: calc(50% - 260px) !important;
+    top: 486px !important;
+  }
+
+  .slide3 .s3-camera-btn {                
+    left: calc(50% - 148px) !important;   
+    top: 505px !important;
+  }
+
+  
+  .slide3 .s3-gal-lg,
+  .slide3 .s3-gal-md,
+  .slide3 .s3-gal-sm {
+    left: calc(50% + 78px) !important;   
+    top: 360px !important;
+  }
+
+  .slide3 .s3-gal-title {
+    left: calc(50% + 78px) !important;
+    top: 540px !important;
+  }
+
+  .slide3 .s3-gallery-btn {
+    left: calc(50% + 190px) !important;   
+    top: 505px !important;
+  }
+
+  
+  .slide3 .s3-back {
+    left: 50% !important;
+    transform: translateX(-50%);
+    top: 760px !important;
+  }
+
+  
+  .slide3 .s3-title { left: 32px !important; top: 86px !important; }
+}
+
+
+@media (max-width: 768px) {
+
+  
+  .slide3 .s3-cam-lg,
+  .slide3 .s3-cam-md,
+  .slide3 .s3-cam-sm,
+  .slide3 .s3-cam-title,
+  .slide3 .s3-camera-btn {
+    left: 50% !important;
+    transform: translateX(-50%);
+  }
+
+  .slide3 .s3-cam-lg   { top: 320px !important; }
+  .slide3 .s3-cam-md   { top: 338px !important; }
+  .slide3 .s3-cam-sm   { top: 356px !important; }
+  .slide3 .s3-cam-title{ top: 460px !important; }
+  .slide3 .s3-camera-btn { top: 438px !important; }
+
+  
+  .slide3 .s3-gal-lg,
+  .slide3 .s3-gal-md,
+  .slide3 .s3-gal-sm,
+  .slide3 .s3-gal-title,
+  .slide3 .s3-gallery-btn {
+    left: 50% !important;
+    transform: translateX(-50%);
+  }
+
+  .slide3 .s3-gal-lg   { top: 560px !important; }
+  .slide3 .s3-gal-md   { top: 578px !important; }
+  .slide3 .s3-gal-sm   { top: 596px !important; }
+  .slide3 .s3-gal-title{ top: 700px !important; }
+  .slide3 .s3-gallery-btn { top: 678px !important; }
+
+  
+  .slide3 .s3-back {
+    left: 50% !important;
+    transform: translateX(-50%);
+    top: 820px !important;
+  }
+
+  
+  .slide3 .s3-cam-lg, .slide3 .s3-gal-lg { width: 420px !important; height: 420px !important; }
+  .slide3 .s3-cam-md, .slide3 .s3-gal-md { width: 388px !important; height: 388px !important; }
+  .slide3 .s3-cam-sm, .slide3 .s3-gal-sm { width: 356px !important; height: 356px !important; }
+}
+
+
+@media (max-width: 576px) {
+  .slide3 .s3-cam-lg, .slide3 .s3-gal-lg { width: 360px !important; height: 360px !important; }
+  .slide3 .s3-cam-md, .slide3 .s3-gal-md { width: 330px !important; height: 330px !important; }
+  .slide3 .s3-cam-sm, .slide3 .s3-gal-sm { width: 300px !important; height: 300px !important; }
+
+  .slide3 .s3-cam-lg   { top: 300px !important; }
+  .slide3 .s3-cam-md   { top: 316px !important; }
+  .slide3 .s3-cam-sm   { top: 332px !important; }
+  .slide3 .s3-cam-title{ top: 420px !important; }
+  .slide3 .s3-camera-btn { top: 406px !important; }
+
+  .slide3 .s3-gal-lg   { top: 520px !important; }
+  .slide3 .s3-gal-md   { top: 536px !important; }
+  .slide3 .s3-gal-sm   { top: 552px !important; }
+  .slide3 .s3-gal-title{ top: 640px !important; }
+  .slide3 .s3-gallery-btn { top: 626px !important; }
+
+  .slide3 .s3-back { top: 760px !important; }
+}
+
+
+/* ---------------- Slide6 responsive scaling ---------------- */
+
+
+.s6-viewport {
+  position: relative;
+  width: 100%;
+}
+
+.s6-canvas {
+  width: 1920px;                
+  transform-origin: top center;
+  margin: 0 auto;
+  --s: clamp(0.3, calc(100vw / 1920), 1);  
+  transform: scale(var(--s));
+}
+
+
+@media (max-width: 766px) {
+  .s6-canvas { display: none; }
+  .s6-stack  { display: grid; }
+}
+
+
+.s6-stack {
+  display: none;                
+  gap: 16px;
+  padding: 24px 16px 120px;
+  max-width: 640px;
+  margin: 220px auto 0;
+  box-sizing: border-box;
+}
+
+.s6-card {
+  background: #f3f3f4;
+  border: 2px solid #C0C0C0;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.s6-row {
+  display: grid;
+  gap: 12px;
+}
+
+.s6-mini {
+  position: relative;
+  height: 120px;
+  border: 2px solid #D0D0D0;
+  border-radius: 8px;
+  padding: 16px;
+  background: #e1e1e2;
+}
+
+.s6-mini.dark { background: #1a1b1c; color: #FCFCFC; }
+.s6-mini.light { background: #f3f3f4; }
+
+.s6-mini label {
+  position: absolute;
+  bottom: 10px;
+  left: 16px;
+  font: 600 16px/24px "Roobert TRIAL", Arial, sans-serif;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.s6-mini .value {
+  font: 600 20px/24px "Roobert TRIAL", Arial, sans-serif;
+  text-transform: capitalize;
+}
+
+.s6-preds-card {
+  background: #f3f3f4;
+  border: 2px solid #A0A4AB;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.s6-preds-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font: 500 16px/24px "Roobert TRIAL", Arial, sans-serif;
+  text-transform: uppercase;
+  color: #1A1B1C;
+  opacity: 0.8;
+  margin-bottom: 8px;
+}
+
+.s6-preds-list {
+  display: grid;
+  gap: 8px;
+  max-height: 380px;
+  overflow: auto;
+}
+
+.s6-preds-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 6px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 6px;
+}
+
+.s6-preds-item.sel {
+  background: #1a1b1c;
+  color: #FCFCFC;
+}
+
+.s6-btm {
+  position: fixed;
+  bottom: 16px;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 16px;
+}

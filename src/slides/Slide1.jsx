@@ -27,7 +27,7 @@ export default function Slide1() {
   const rightSideOpacity = hoveringLeftBtn ? 0 : 1;
 
   return (
-    <div
+    <div className="slide-stage slide1"
       style={{
         position: "relative",
         width: "100%",
@@ -37,7 +37,7 @@ export default function Slide1() {
         overflow: "hidden",
       }}
     >
-      <img
+      <img className="tri tri-left"
         src={TriangleLeft}
         alt="Left triangle"
         style={{
@@ -53,7 +53,7 @@ export default function Slide1() {
         }}
       />
 
-      <img
+      <img className="tri tri-right"
         src={TriangleRight}
         alt="Right triangle"
         style={{
@@ -69,7 +69,7 @@ export default function Slide1() {
         }}
       />
 
-      <h1
+      <h1 className="s1-heading"
         style={{
           position: "absolute",
           top: "361px",
@@ -126,7 +126,7 @@ export default function Slide1() {
         </span>
       </h1>
 
-      <p
+      <p className="s1-description"
         style={{
           position: "absolute",
           top: "1062px",
@@ -150,7 +150,7 @@ export default function Slide1() {
         }
       </p>
 
-      <div
+      <div className="s1-left-btn"
         style={{
           position: "absolute",
           top: 458,
@@ -179,7 +179,7 @@ export default function Slide1() {
           onMouseEnter={() => setHoveringLeftBtn(true)}
           onMouseLeave={() => setHoveringLeftBtn(false)}
         >
-          <img
+          <img className="icon-cta"
             src={LeftButtonIcon}
             alt=""
             style={{
@@ -208,7 +208,7 @@ export default function Slide1() {
         </span>
       </div>
 
-      <div
+      <div className="s1-right-btn"
         style={{
           position: "absolute",
           top: 458,
@@ -257,7 +257,7 @@ export default function Slide1() {
           onMouseEnter={() => setHoveringRightBtn(true)}
           onMouseLeave={() => setHoveringRightBtn(false)}
         >
-          <img
+          <img className="icon-cta"
             src={RightButtonIcon}
             alt=""
             style={{

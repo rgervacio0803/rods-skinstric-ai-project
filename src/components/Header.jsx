@@ -1,5 +1,6 @@
 import LeftBracket from "../assets/Rectangle 2710.png";
 import RightBracket from "../assets/Rectangle 2711.png";
+import { Link } from "react-router-dom";
 
 export default function Header() {
   return (
@@ -89,31 +90,28 @@ export default function Header() {
         </div>
       </div>
 
-      <button
-        style={{
-          position: "absolute",
-          top: "15px",
-          right: "32px",
-          width: "92px",
-          height: "32px",
-          backgroundColor: "#1A1B1C",
-          color: "#fcfcfc",
-          border: "none",
-          cursor: "pointer",
-          fontFamily: "Roobert TRIAL, Arial, sans-serif",
-          fontWeight: 600,
-          fontSize: "10px",
-          lineHeight: "16px",
-          letterSpacing: "-0.02em",
-          textTransform: "uppercase",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          whiteSpace: "nowrap",
-        }}
-      >
+      
+      <Link
+  to="/slide2"
+  style={{
+   position: "absolute",
+  top: "15px",
+  right: "32px",
+  width: "94px",
+  height: "18px",
+    display: "inline-flex",
+    alignItems: "center",
+    justifyContent: "center",
+    padding: "10px 16px",
+    borderRadius: 8,
+    background: "#1A1B1C",
+    color: "#FCFCFC",
+    textDecoration: "none",
+  }}
+>
         ENTER CODE
-      </button>
+      
+      </Link>
     </header>
   );
 }

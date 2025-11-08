@@ -150,63 +150,69 @@ export default function Slide1() {
         }
       </p>
 
-      <div className="s1-left-btn"
-        style={{
-          position: "absolute",
-          top: 458,
-          left: 32,
-          display: "flex",
-          alignItems: "center",
-          gap: 16,
-          cursor: "pointer",
-          zIndex: 2,
-          opacity: leftSideOpacity,
-          transition: "opacity 300ms ease",
-        }}
-      >
-        <div
-          style={{
-            width: 44,
-            height: 44,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            transform: hoveringLeftBtn
-              ? "translateY(-1px) scale(1.1)"
-              : "translateY(0) scale(1)",
-            transition: "transform 250ms ease",
-          }}
-          onMouseEnter={() => setHoveringLeftBtn(true)}
-          onMouseLeave={() => setHoveringLeftBtn(false)}
-        >
-          <img className="icon-cta"
-            src={LeftButtonIcon}
-            alt=""
-            style={{
-              width: 44,
-              height: 44,
-              objectFit: "contain",
-              pointerEvents: "none",
-            }}
-          />
-        </div>
+<Link
+  to="/slide5"
+  aria-label="Discover A.I."
+  className="s1-left-btn"
+  style={{
+    position: "absolute",
+    top: 458,
+    left: 32,
+    display: "flex",
+    alignItems: "center",
+    gap: 16,
+    cursor: "pointer",
+    zIndex: 2,
+    opacity: leftSideOpacity,
+    transition: "opacity 300ms ease",
+    textDecoration: "none",
+  }}
+  onMouseEnter={() => setHoveringLeftBtn(true)}
+  onMouseLeave={() => setHoveringLeftBtn(false)}
+>
+  <div
+    style={{
+      width: 44,
+      height: 44,
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      transform: hoveringLeftBtn
+        ? "translateY(-1px) scale(1.1)"
+        : "translateY(0) scale(1)",
+      transition: "transform 250ms ease",
+    }}
+  >
+    <img
+      className="icon-cta"
+      src={LeftButtonIcon}
+      alt=""
+      style={{
+        width: 44,
+        height: 44,
+        objectFit: "contain",
+        pointerEvents: "none",
+      }}
+    />
+  </div>
 
-        <span
-          style={{
-            fontFamily: "Roobert TRIAL, Arial, sans-serif",
-            fontWeight: 600,
-            fontSize: 14,
-            lineHeight: "16px",
-            letterSpacing: "-0.02em",
-            textTransform: "uppercase",
-            color: "#1A1B1C",
-            opacity: 0.7,
-            userSelect: "none",
-          }}
-        >
-          discover a.i.
-        </span>
-      </div>
+  <span
+    style={{
+      fontFamily: "Roobert TRIAL, Arial, sans-serif",
+      fontWeight: 600,
+      fontSize: 14,
+      lineHeight: "16px",
+      letterSpacing: "-0.02em",
+      textTransform: "uppercase",
+      color: "#1A1B1C",
+      opacity: 0.7,
+      userSelect: "none",
+    }}
+  >
+    discover a.i.
+  </span>
+</Link>
+
 
       <div className="s1-right-btn"
         style={{

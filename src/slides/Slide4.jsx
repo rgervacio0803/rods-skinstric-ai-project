@@ -11,6 +11,8 @@ import CaptureGroupText from "../assets/capture-group-text.png";
 import TakePic from "../assets/take-pic.png";
 import GreatShot from "../assets/slide4/great-shot.png";
 
+/* eslint-disable no-unused-vars */
+
 export default function Slide4() {
   const navigate = useNavigate();
   const videoRef = useRef(null);

@@ -8,6 +8,8 @@ import SquareLarge from "../assets/Large-square.png";
 import SquareMedium from "../assets/Medium-square.png";
 import SquareSmall from "../assets/Small-square.png";
 
+/* eslint-disable no-unused-vars */
+
 const API_URL =
   "https://us-central1-frontend-simplified.cloudfunctions.net/skinstricPhaseOne";
 

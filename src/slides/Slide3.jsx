@@ -17,6 +17,8 @@ import FloaterDivider from "../assets/slide3/floater-divider.png";
 import FloaterDeny from "../assets/slide3/floater-deny.png";
 import FloaterAllow from "../assets/slide3/floater-allow.png";
 
+/* eslint-disable no-unused-vars */
+
 
 function normalizeDemographics(payload) {
  

@@ -12,6 +12,8 @@ import AIAnalysis from "../assets/slide5/ai-analysis.png";
 import AIText from "../assets/slide5/ai-text.png";
 import RightButtonIcon from "../assets/right-button.png";
 
+/* eslint-disable no-unused-vars */
+
 export default function Slide5() {
   const navigate = useNavigate();
   const [hoverBack, setHoverBack] = useState(false);

@@ -387,7 +387,7 @@ export default function Slide4() {
       {!loading && (
         <img
           src={TakePic}
-          alt="Take picture"
+          alt="Take selfie"
           style={{
             position: "absolute",
             top: 590,

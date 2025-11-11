@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
+import {  useNavigate } from "react-router-dom";
 import LeftButtonIcon from "../assets/left-button.png";
 import DemographicsButton from "../assets/slide5/demographic-button.png";
 import Slide5TriangleSm from "../assets/slide5/slide5-triangle-sm.png";

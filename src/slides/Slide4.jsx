@@ -12,6 +12,9 @@ import TakePic from "../assets/take-pic.png";
 import GreatShot from "../assets/slide4/great-shot.png";
 
 /* eslint-disable no-unused-vars */
+/* eslint-disable react-hooks/exhaustive-deps */
+/* eslint-disable jsx-a11y/alt-text */
+
 
 export default function Slide4() {
   const navigate = useNavigate();
